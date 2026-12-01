@@ -294,7 +294,7 @@ export async function searchUsersWorldwide(
   if (cached) return cached;
 
   const params = new URLSearchParams();
-  params.set("range[login]", `${q},${q}~`);
+  params.set("search[login]", q);
   params.set("sort", "login");
   params.set("page[size]", String(limit));
   if (options?.campusId) {

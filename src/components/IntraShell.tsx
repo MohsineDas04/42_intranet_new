@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import type { FTUserSearchHit, SessionUser } from "@/types/intra";
 import { FortyTwoLogo } from "./FortyTwoLogo";
+import { UserAvatar } from "./UserAvatar";
 
 interface IntraShellProps {
   sessionUser: SessionUser | null;
@@ -344,16 +345,13 @@ export function IntraShell({
                             className="px-3.5 py-2 flex items-center justify-between hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
-                              <img
+                              <UserAvatar
                                 src={
                                   hit.image?.versions?.micro ||
-                                  hit.image?.link ||
-                                  `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                                    hit.login
-                                  )}&background=00babc&color=fff`
+                                  hit.image?.link
                                 }
-                                alt={hit.login}
-                                className="w-7 h-7 rounded-full object-cover bg-slate-200 dark:bg-slate-700 shrink-0"
+                                login={hit.login}
+                                className="w-7 h-7 rounded-full text-[10px] shrink-0"
                               />
                               <div className="min-w-0">
                                 <div className="text-sm font-medium truncate">
@@ -424,15 +422,10 @@ export function IntraShell({
                   <span className="hidden sm:block text-sm font-mono font-semibold">
                     {sessionUser.login}
                   </span>
-                  <img
-                    src={
-                      sessionUser.imageUrl ||
-                      `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                        sessionUser.login
-                      )}&background=00babc&color=fff`
-                    }
-                    alt={sessionUser.login}
-                    className="w-8 h-8 rounded-full object-cover ring-2 ring-[#00babc]"
+                  <UserAvatar
+                    src={sessionUser.imageUrl}
+                    login={sessionUser.login}
+                    className="w-8 h-8 rounded-full text-xs ring-2 ring-[#00babc]"
                   />
                 </Link>
 

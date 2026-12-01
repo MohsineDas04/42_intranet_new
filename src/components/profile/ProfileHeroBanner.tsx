@@ -17,6 +17,7 @@ import type {
   FTCursusUser,
   FTUser,
 } from "@/types/intra";
+import { UserAvatar } from "../UserAvatar";
 
 interface ProfileHeroBannerProps {
   user: FTUser;
@@ -234,10 +235,10 @@ export function ProfileHeroBanner({
           {/* Panel 1: Avatar & Identity */}
           <div className="lg:col-span-5 bg-black/55 backdrop-blur-md border border-white/10 rounded-md p-5 flex items-center gap-5">
             <div className="relative shrink-0">
-              <img
+              <UserAvatar
                 src={avatarUrl}
-                alt={user.login}
-                className="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover bg-slate-800"
+                login={user.login}
+                className="w-24 h-24 sm:w-28 sm:h-28 rounded-full text-2xl"
                 style={{
                   border: `3px solid ${
                     user.location ? "#10b981" : accentColor

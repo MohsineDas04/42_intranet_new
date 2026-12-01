@@ -12,6 +12,7 @@ import {
   Users,
 } from "lucide-react";
 import type { FTCampus, FTUserSearchHit } from "@/types/intra";
+import { UserAvatar } from "@/components/UserAvatar";
 
 export default function WorldwideDirectoryPage() {
   const [campuses, setCampuses] = useState<FTCampus[]>([]);
@@ -239,16 +240,10 @@ export default function WorldwideDirectoryPage() {
                       borderColor: "var(--intra-border)",
                     }}
                   >
-                    <img
-                      src={
-                        u.image?.versions?.small ||
-                        u.image?.link ||
-                        `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                          u.login
-                        )}&background=00babc&color=fff`
-                      }
-                      alt={u.login}
-                      className="w-10 h-10 rounded-full object-cover shrink-0 bg-slate-700"
+                    <UserAvatar
+                      src={u.image?.versions?.small || u.image?.link}
+                      login={u.login}
+                      className="w-10 h-10 rounded-full text-xs shrink-0"
                     />
                     <div className="min-w-0 flex-1">
                       <div className="font-mono text-xs font-bold text-[#00babc] truncate">
