@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --intra-bg: #f4f5f7;
+    --intra-surface: #ffffff;
+    --intra-surface-muted: #f8f9fb;
+    --intra-border: #e5e7eb;
+    --intra-text: #1f232e;
+    --intra-text-muted: #6b7280;
+    --intra-sidebar: #292d39;
+    --intra-sidebar-hover: #343948;
+    --intra-teal: #00babc;
+  }
+
+  html.dark {
+    --intra-bg: #11131a;
+    --intra-surface: #181b24;
+    --intra-surface-muted: #1f232e;
+    --intra-border: #2a2f3d;
+    --intra-text: #f1f5f9;
+    --intra-text-muted: #94a3b8;
+    --intra-sidebar: #13151d;
+    --intra-sidebar-hover: #1e2230;
+    --intra-teal: #00babc;
+  }
+
+  body {
+    background-color: var(--intra-bg);
+    color: var(--intra-text);
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      sans-serif;
+  }
+}
+
+.intra-card {
+  background-color: var(--intra-surface);
+  border: 1px solid var(--intra-border);
+  border-radius: 6px;
+}
+
+.intra-grid-pattern {
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Custom slim scrollbars matching Intra aesthetic */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.55);
+}
